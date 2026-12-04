@@ -17,7 +17,8 @@ function outputDir(): string {
 
 function buildImage(): void {
   execFileSync("python3", [script], { cwd: repoDir, stdio: "inherit" });
-  if (!existsSync(built)) {
+  const out = outputDir();
+  if (!existsSync(join(out, "entry.png")) && !existsSync(built)) {
     throw new Error("make_image.py did not produce entry.png");
   }
 }
@@ -26,8 +27,15 @@ function buildImage(): void {
 function handIn(): void {
   const out = outputDir();
   mkdirSync(out, { recursive: true });
-  copyFileSync(built, join(out, "entry.png"));
-  console.log("entry.png written to " + join(out, "entry.png"));
+  const dest = join(out, "entry.png");
+  const src = existsSync(built) ? built : dest;
+  if (!existsSync(src)) {
+    throw new Error("make_image.py did not produce entry.png");
+  }
+  if (src !== dest) {
+    copyFileSync(src, dest);
+  }
+  console.log("entry.png written to " + dest);
 }
 
 buildImage();

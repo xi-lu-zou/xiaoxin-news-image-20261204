@@ -6,10 +6,12 @@ fact lines and a small flat illustration drawn from primitives. The output
 is fully deterministic: same input, same bytes, every run.
 """
 
+import os
+
 from PIL import Image, ImageDraw, ImageFont
 
 W, H = 1024, 1024
-OUT = "entry.png"
+OUT = os.path.join(os.environ.get("MAKEFUN_OUTPUT_DIR", ""), "entry.png")
 
 BOLD = "/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf"
 REG = "/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf"
